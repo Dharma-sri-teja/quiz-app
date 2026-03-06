@@ -5,27 +5,118 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Real-Time Live Quiz</title>
     <link rel="stylesheet" href="/css/style.css">
+    <script src="/socket.io/socket.io.js"></script>
 </head>
 <body>
-    <div class="container index-container">
-        <header>
-            <h1>Live Knowledge Battle</h1>
-            <p>Join as a Host or a Student</p>
-        </header>
-
-        <div class="role-selector">
-            <a href="/host.html" class="btn btn-primary role-btn">
-                <span class="icon">👑</span>
-                <h2>I am the Host</h2>
-                <p>Manage the quiz</p>
-            </a>
-
-            <a href="/student.html" class="btn btn-secondary role-btn">
-                <span class="icon">🎓</span>
-                <h2>I am a Student</h2>
-                <p>Join the battlefield</p>
-            </a>
+    <div class="container main-container">
+        
+        <!-- ==============================
+             ROLE SELECTION VIEW (index)
+             ============================== -->
+        <div id="roleSelectionView">
+            <header>
+                <h1>Live Knowledge Battle</h1>
+                <p>Select your role to join the game</p>
+            </header>
+            <div class="role-selector">
+                <button id="btnRoleHost" class="btn btn-primary role-btn">
+                    <span class="icon">👑</span>
+                    <h2>I am the Host</h2>
+                    <p>Manage the quiz</p>
+                </button>
+                <button id="btnRoleStudent" class="btn btn-secondary role-btn">
+                    <span class="icon">🎓</span>
+                    <h2>I am a Student</h2>
+                    <p>Join the battlefield</p>
+                </button>
+            </div>
         </div>
+
+        <!-- ==============================
+             HOST DASHBOARD VIEWS
+             ============================== -->
+        
+        <!-- Host: Waiting Room -->
+        <div id="hostLobbyView" class="hidden">
+            <header>
+                <h1>Host Dashboard</h1>
+                <p>Waiting to start...</p>
+            </header>
+            <button id="hostStartBtn" class="action-btn">Start Quiz</button>
+            <h3 style="margin-top: 2rem;">Connected Players (<span id="hostPlayerCount">0</span>)</h3>
+            <div id="hostPlayersList" class="players-list">
+                <!-- Connect players populate here -->
+            </div>
+        </div>
+
+        <!-- Host: In-Game (Monitoring) -->
+        <div id="hostInGameView" class="hidden">
+            <header>
+                <h2 id="hostQuestionText">Question goes here...</h2>
+                <p>Players Answered: <span id="hostAnsweredCount">0</span> / <span id="hostTotalCount">0</span></p>
+            </header>
+            <button id="hostNextBtn" class="action-btn" style="margin-top: 2rem;" disabled>Next Question</button>
+            <div id="hostLiveList" class="players-list" style="margin-top: 2rem;">
+                 <!-- Realtime player status populates here -->
+            </div>
+        </div>
+
+        <!-- ==============================
+             STUDENT DASHBOARD VIEWS
+             ============================== -->
+
+        <!-- Student: Login / Name Entry -->
+        <div id="studentLoginView" class="hidden">
+            <h1>Join Quiz</h1>
+            <input type="text" id="studentNameInput" placeholder="Enter your display name..." maxlength="20" autofocus>
+            <br>
+            <button id="studentJoinBtn" class="action-btn">Enter Lobby</button>
+        </div>
+
+        <!-- Student: Waiting Room -->
+        <div id="studentWaitingView" class="hidden">
+            <h2>You are in!</h2>
+            <p>Welcome, <span id="studentNameDisplay" style="font-weight: bold; color: #3b82f6;"></span></p>
+            <div style="margin-top: 2rem;">
+                <div class="loader">Waiting for host to begin...</div>
+            </div>
+        </div>
+
+        <!-- Student: In-Game (Answering) -->
+        <div id="studentInGameView" class="hidden">
+            <h2 id="studentQTitle">Get Ready!</h2>
+            <h3 id="studentQuestionText" style="margin: 2rem 0;">Waiting for question...</h3>
+            
+            <div id="studentOptionsGrid" class="options-grid">
+                <!-- Answer buttons injected dynamically -->
+            </div>
+
+            <div id="studentFeedbackDiv" class="hidden" style="margin-top: 2rem; font-size: 1.5rem; font-weight: bold;">
+                <!-- Correct/Incorrect feedback text -->
+            </div>
+        </div>
+
+        <!-- ==============================
+             SHARED POST-GAME VIEW
+             ============================== -->
+        <div id="sharedLeaderboardView" class="hidden">
+            <h1>Quiz Finished!</h1>
+            
+            <!-- Student specific final score block -->
+            <div id="studentFinalScoreBlock" class="hidden" style="margin-bottom: 2rem;">
+                <h2>Your Final Score</h2>
+                <h1 id="studentFinalScore" style="font-size: 4rem; color: #10b981;">0</h1>
+            </div>
+
+            <h2>Final Leaderboard</h2>
+            <div id="leaderboardList" class="players-list" style="display: block; width: 100%; text-align: center;">
+                 <!-- Leaderboard ranks go here -->
+            </div>
+            <button onclick="window.location.reload()" class="action-btn" style="margin-top: 2rem;">Return Home</button>
+        </div>
+
     </div>
+    
+    <script src="/js/app.js"></script>
 </body>
 </html>
