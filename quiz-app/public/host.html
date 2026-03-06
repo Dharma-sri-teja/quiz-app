@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Host Dashboard</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+    <div class="container host-container">
+        <header>
+            <h1>Host Dashboard</h1>
+            <p id="statusText">Waiting to start...</p>
+        </header>
+
+        <!-- Pre-Game View -->
+        <div id="preGameView">
+            <button id="startBtn" class="action-btn">Start Quiz</button>
+            
+            <h3 style="margin-top: 2rem;">Connected Players (<span id="playerCount">0</span>)</h3>
+            <div id="playersList" class="players-list">
+                <!-- Player cards go here -->
+            </div>
+        </div>
+
+        <!-- In-Game View -->
+        <div id="inGameView" class="hidden">
+            <h2 id="questionText">Question goes here...</h2>
+            
+            <p>Players Answered: <span id="answeredCount">0</span> / <span id="totalPlayersCount">0</span></p>
+
+            <button id="nextBtn" class="action-btn" style="margin-top: 2rem;" disabled>Next Question</button>
+
+            <!-- Realtime player status -->
+            <div id="livePlayersList" class="players-list" style="margin-top: 2rem;">
+                 <!-- Player cards go here -->
+            </div>
+        </div>
+
+        <!-- Post-Game / Leaderboard View -->
+        <div id="leaderboardView" class="hidden">
+            <h2>Final Leaderboard</h2>
+            <div id="leaderboardList" class="players-list" style="display: block; width: 100%; text-align: center;">
+                 <!-- Leaderboard ranks go here -->
+            </div>
+            <a href="/" class="action-btn" style="text-decoration: none; display: inline-block; margin-top: 2rem;">Return Home</a>
+        </div>
+    </div>
+    <script src="/js/host.js"></script>
+</body>
+</html>

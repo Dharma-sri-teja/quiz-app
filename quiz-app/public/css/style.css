@@ -1,0 +1,207 @@
+:root {
+    --bg-color: #0f172a;
+    --card-bg: rgba(30, 41, 59, 0.7);
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --accent-primary: #3b82f6;
+    --accent-hover: #2563eb;
+    --success: #10b981;
+    --error: #ef4444;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-image: radial-gradient(circle at top right, #1e1b4b, transparent 40%),
+                      radial-gradient(circle at bottom left, #020617, transparent 40%);
+}
+
+.container {
+    width: 100%;
+    max-width: 800px;
+    padding: 2rem;
+    background: var(--card-bg);
+    backdrop-filter: blur(12px);
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    text-align: center;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(to right, #60a5fa, #c084fc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+header p {
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+}
+
+/* Index Role Selector */
+.role-selector {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+}
+
+.role-btn {
+    flex: 1;
+    display:flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem;
+    text-decoration: none;
+    border-radius: 12px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-primary);
+}
+
+.role-btn:hover {
+    transform: translateY(-5px);
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+.role-btn .icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.btn {
+    cursor: pointer;
+    border: none;
+    color: white;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2);
+}
+.btn-primary:hover { border-color: #60a5fa; }
+
+/* Student & Host Specifics */
+input[type="text"] {
+    width: 100%;
+    max-width: 300px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border-radius: 8px;
+    border: 1px solid #334155;
+    background: #0f172a;
+    color: white;
+    font-size: 1rem;
+    outline: none;
+}
+input[type="text"]:focus {
+    border-color: var(--accent-primary);
+}
+
+.action-btn {
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+    border-radius: 8px;
+    background: var(--accent-primary);
+    color: white;
+    font-weight: bold;
+    transition: background 0.3s;
+    cursor: pointer;
+    border: none;
+}
+.action-btn:hover { background: var(--accent-hover); }
+
+/* Host Dashboard Lists */
+.players-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-top: 2rem;
+    text-align: left;
+}
+
+.player-card {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 1rem;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.player-status {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #64748b;
+}
+.status-answered { background: var(--success); }
+
+/* Questions */
+.question-container {
+    margin-top: 2rem;
+}
+.options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+.option-btn {
+    padding: 1.5rem;
+    font-size: 1.1rem;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: white;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.option-btn:hover {
+    background: rgba(255,255,255,0.1);
+}
+.option-selected {
+    background: var(--accent-primary) !important;
+    border-color: var(--accent-primary);
+}
+
+/* Util */
+.hidden { display: none !important; }
+.text-center { text-align: center; }
+
+#questionText { margin-bottom: 2rem; font-size: 1.5rem; }
+
+.timer-bar {
+    width: 100%;
+    height: 8px;
+    background: #334155;
+    border-radius: 4px;
+    margin-bottom: 2rem;
+    overflow: hidden;
+}
+.timer-fill {
+    height: 100%;
+    background: var(--success);
+    width: 100%;
+    transition: width 1s linear;
+}
+
+/* Result Styles */
+.result-correct { color: var(--success); }
+.result-wrong { color: var(--error); }
