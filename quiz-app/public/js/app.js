@@ -16,6 +16,7 @@ const hostPlayersList = document.getElementById('hostPlayersList');
 const hostQuestionText = document.getElementById('hostQuestionText');
 const hostAnsweredCount = document.getElementById('hostAnsweredCount');
 const hostTotalCount = document.getElementById('hostTotalCount');
+const hostRevealBtn = document.getElementById('hostRevealBtn');
 const hostNextBtn = document.getElementById('hostNextBtn');
 const hostLiveList = document.getElementById('hostLiveList');
 
@@ -71,6 +72,12 @@ hostStartBtn.addEventListener('click', () => {
         return;
     }
     socket.emit('startQuiz');
+});
+
+hostRevealBtn.addEventListener('click', () => {
+    socket.emit('revealAnswer');
+    hostRevealBtn.disabled = true;
+    hostNextBtn.disabled = false;
 });
 
 hostNextBtn.addEventListener('click', () => {
@@ -129,7 +136,9 @@ socket.on('newQuestion', (data) => {
         hostLobbyView.classList.add('hidden');
         hostInGameView.classList.remove('hidden');
         hostQuestionText.innerText = `Q${data.questionIndex + 1}: ${data.question}`;
-        hostNextBtn.disabled = true;
+        
+        hostRevealBtn.disabled = false; // Host can reveal at any time
+        hostNextBtn.disabled = true;    // Cannot move to next until revealed
     } 
     else if (currentRole === 'STUDENT') {
         studentWaitingView.classList.add('hidden');
@@ -184,9 +193,8 @@ socket.on('playersUpdate', (players) => {
 });
 
 socket.on('allAnswered', () => {
-    if (currentRole === 'HOST') {
-        hostNextBtn.disabled = false;
-    }
+    // We visually do not need to do anything as the answered count = total count
+    // but we can add a visual cue if required.
 });
 
 // Student Specific Updates
@@ -197,8 +205,15 @@ socket.on('answerResult', (data) => {
         studentFeedbackDiv.className = 'result-correct';
         studentMyScore = data.score;
     } else {
-        studentFeedbackDiv.innerHTML = `Wrong! ❌ (Correct Answer: ${data.correctAnswer})`;
+        studentFeedbackDiv.innerHTML = `Wrong! ❌<br><br><span style="color:#f8fafc; font-size:1rem;">(Correct Answer: ${data.correctAnswer})</span>`;
         studentFeedbackDiv.className = 'result-wrong';
+    }
+});
+
+// Host Specific Reveal Update
+socket.on('answerRevealed', (correctAnswer) => {
+    if (currentRole === 'HOST') {
+        hostQuestionText.innerHTML += `<br><br><span style="color:#10b981;">Correct Answer: ${correctAnswer}</span>`;
     }
 });
 

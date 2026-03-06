@@ -10,215 +10,77 @@ const io = new Server(server);
 // Serve standard public folder
 app.use(express.static(path.join(__dirname, 'public')));
 
-// Questions Data (Relations, Cricket, Mahabharatham, GK)
+// Questions Data (Mahabharath, GK, Relations, Capitals, Cricket)
 const questions = [
-    // Relations (10 Questions)
-    {   
-        question: "Pointing to a photograph of a boy Suresh said, 'He is the son of the only son of my mother.' How is Suresh related to that boy?", 
-        options: ["Brother", "Uncle", "Cousin", "Father"], 
-        answer: "Father" 
-    },
-    { 
-        question: "If A is the brother of B; B is the sister of C; and C is the father of D, how D is related to A?", 
-        options: ["Brother", "Sister", "Nephew", "Cannot be determined"], 
-        answer: "Cannot be determined" 
-    },
-    {
-        question: "Pointing to a lady, a man said, 'The son of her only brother is the brother of my wife.' How is the lady related to the man?",
-        options: ["Mother's sister", "Grandmother", "Sister of father-in-law", "Mother-in-law"],
-        answer: "Sister of father-in-law"
-    },
-    {
-        question: "Introducing a boy, a girl said, 'He is the son of the daughter of the father of my uncle.' How is the boy related to the girl?",
-        options: ["Brother", "Nephew", "Uncle", "Son-in-law"],
-        answer: "Brother"
-    },
-    {
-        question: "Pointing to a photograph, a woman says, 'This man's son's sister is my mother-in-law.' How is the woman's husband related to the man in the photograph?",
-        options: ["Grandson", "Son", "Nephew", "Son-in-law"],
-        answer: "Grandson"
-    },
-    {
-        question: "A and B are brothers. C and D are sisters. A's son is D's brother. How is B related to C?",
-        options: ["Father", "Brother", "Grandfather", "Uncle"],
-        answer: "Uncle"
-    },
-    {
-        question: "Pointing towards a person, a man said to a woman, 'His mother is the only daughter of your father.' How is the woman related to that person?",
-        options: ["Aunt", "Sister", "Mother", "Wife"],
-        answer: "Mother"
-    },
-    {
-        question: "Q's mother is sister of P and daughter of M. S is daughter of P and sister of T. How is M related to T?",
-        options: ["Grandmother directly", "Grandfather clearly", "Grandmother or Grandfather", "None of these"],
-        answer: "Grandmother or Grandfather"
-    },
-    {
-        question: "Pointing to a gentleman, Deepak said, 'His only brother is the father of my daughter's father.' How is the gentleman related to Deepak?",
-        options: ["Grandfather", "Father", "Brother-in-law", "Uncle"],
-        answer: "Uncle"
-    },
-    {
-        question: "Pointing to a woman, Abhijit said, 'Her granddaughter is the only daughter of my brother.' How is the woman related to Abhijit?",
-        options: ["Sister", "Grandmother", "Mother-in-law", "Mother"],
-        answer: "Mother"
-    },
+    // Mahabharatham (15 Medium to Hard)
+    { question: "Who narrated the entire epic of Mahabharata to King Janamejaya during the Sarpa Satra?", options: ["Rishi Shaunaka", "Rishi Vaishampayana", "Rishi Vyasa", "Suta Ugrashravas"], answer: "Rishi Vaishampayana" },
+    { question: "What was the specific name of the conch shell (Shankha) blown by Yudhishthira at the beginning of the Kurukshetra war?", options: ["Paundra", "Devadatta", "Anantavijaya", "Sughosha"], answer: "Anantavijaya" },
+    { question: "Which warrior was famously killed by Arjuna on the 14th day of the Kurukshetra war, right as the sun set?", options: ["Jayadratha", "Abhimanyu", "Susharma", "Bhagadatta"], answer: "Jayadratha" },
+    { question: "What was the real name of Drupada, the king of Panchala?", options: ["Yajnasena", "Satyajit", "Shikhandin", "Prishata"], answer: "Yajnasena" },
+    { question: "Who was the father of Satyavati (wife of King Shantanu) before she was adopted by a fisherman?", options: ["King Uparichara Vasu", "King Pratipa", "King Janamjay", "King Somadatta"], answer: "King Uparichara Vasu" },
+    { question: "During their 13th year of exile (Agyatavasa) in the Matsya Kingdom, what fake name did Sahadeva assume?", options: ["Kanka", "Vallabha", "Tantipala", "Granthika"], answer: "Tantipala" },
+    { question: "Which of the following Pandavas was NOT born directly via a mantra given by Sage Durvasa to Kunti?", options: ["Yudhishthira", "Bhima", "Arjuna", "Nakula"], answer: "Nakula" },
+    { question: "Who was the king of the Sindhu Kingdom and the husband of Dushala (the only Kaurava sister)?", options: ["Susharma", "Salya", "Jayadratha", "Kritavarma"], answer: "Jayadratha" },
+    { question: "Which powerful Astra did Ashwatthama release at the end of the war, leaving Arjuna to counter it with his own, threatening universal destruction?", options: ["Pashupatastra", "Brahmashirsha Astra", "Vaishnavastra", "Narayanastra"], answer: "Brahmashirsha Astra" },
+    { question: "Who successfully pinned down the elephant Supratika, allowing Bhima to kill its rider, King Bhagadatta, on the 12th day?", options: ["Satyaki", "Dhrishtadyumna", "Arjuna", "Abhimanyu"], answer: "Arjuna" },
+    { question: "What was the name of the forest that the Pandavas burned down to build their capital city Indraprastha?", options: ["Dwaita Forest", "Kamyaka Forest", "Khandava Forest", "Naimisha Forest"], answer: "Khandava Forest" },
+    { question: "Who was the mighty son of Bhima and the demoness Hidimbi?", options: ["Iravan", "Abhimanyu", "Barbarika", "Ghatotkacha"], answer: "Ghatotkacha" },
+    { question: "Which sage cursed King Pandu that he would die if he approached his wives with desire?", options: ["Rishi Durvasa", "Rishi Gautama", "Rishi Kindama", "Rishi Vashistha"], answer: "Rishi Kindama" },
+    { question: "What was the name of Karna's adoptive father (the charioteer)?", options: ["Adhiratha", "Sanjaya", "Sudash", "Kripa"], answer: "Adhiratha" },
+    { question: "Shikhandi, who played a crucial role in Bhishma's downfall, was the reincarnation of which princess?", options: ["Ambalika", "Amba", "Ambika", "Madri"], answer: "Amba" },
 
-    // Cricket (10 Questions)
-    { 
-        question: "Who won the first ever Cricket World Cup in 1975?", 
-        options: ["Australia", "England", "West Indies", "India"], 
-        answer: "West Indies" 
-    },
-    { 
-        question: "How many ways can a batsman be given out in cricket rules?", 
-        options: ["8", "10", "11", "9"], 
-        answer: "10" 
-    },
-    {
-        question: "Who holds the record for the highest individual score in a Test innings?",
-        options: ["Matthew Hayden", "Virender Sehwag", "Brian Lara", "Don Bradman"],
-        answer: "Brian Lara"
-    },
-    {
-        question: "Which player has taken the most wickets in One Day International (ODI) cricket?",
-        options: ["Wasim Akram", "Muttiah Muralitharan", "Glenn McGrath", "Shane Warne"],
-        answer: "Muttiah Muralitharan"
-    },
-    {
-        question: "What is the length of a standard cricket pitch in yards?",
-        options: ["20 yards", "22 yards", "24 yards", "26 yards"],
-        answer: "22 yards"
-    },
-    {
-        question: "In which year did India win its first ICC T20 World Cup?",
-        options: ["2007", "2009", "2011", "2012"],
-        answer: "2007"
-    },
-    {
-        question: "Who was the first batsman to score a double century in ODI cricket?",
-        options: ["Virender Sehwag", "Rohit Sharma", "Chris Gayle", "Sachin Tendulkar"],
-        answer: "Sachin Tendulkar"
-    },
-    {
-        question: "What is the maximum number of overs a bowler can bowl in a standard T20 match?",
-        options: ["3", "4", "5", "6"],
-        answer: "4"
-    },
-    {
-        question: "The 'Ashes' is a Test cricket series played between which two countries?",
-        options: ["India and Pakistan", "England and Australia", "South Africa and New Zealand", "West Indies and England"],
-        answer: "England and Australia"
-    },
-    {
-        question: "Who is the fastest bowler to reach 100 ODI wickets in terms of matches played?",
-        options: ["Mitchell Starc", "Rashid Khan", "Saqlain Mushtaq", "Shaheen Afridi"],
-        answer: "Rashid Khan"
-    },
+    // General Knowledge (15 Medium to Hard)
+    { question: "Which elementary particle is considered the carrier of the electromagnetic force?", options: ["Electron", "Gluon", "Photon", "Boson"], answer: "Photon" },
+    { question: "What is the rarest naturally occurring blood type among humans globally?", options: ["O Negative", "AB Negative", "B Negative", "A Negative"], answer: "AB Negative" },
+    { question: "The 'Coriolis Effect' is primarily responsible for which phenomenon on Earth?", options: ["Tides", "Magnetic Field", "Direction of ocean currents and cyclones", "Earthquakes"], answer: "Direction of ocean currents and cyclones" },
+    { question: "In economics, what is the term for a situation where inflation is high, economic growth is slow, and unemployment remains high?", options: ["Recession", "Depression", "Deflation", "Stagflation"], answer: "Stagflation" },
+    { question: "Which layer of the Earth's atmosphere contains the ozone layer?", options: ["Troposphere", "Mesosphere", "Stratosphere", "Thermosphere"], answer: "Stratosphere" },
+    { question: "What is the primary function of the Golgi apparatus in a biological cell?", options: ["Energy production", "Packaging and processing proteins", "DNA replication", "Waste disposal"], answer: "Packaging and processing proteins" },
+    { question: "Who is the author of the famous philosophical work 'Critique of Pure Reason'?", options: ["Friedrich Nietzsche", "Immanuel Kant", "Rene Descartes", "John Locke"], answer: "Immanuel Kant" },
+    { question: "In computer science, what does the acronym 'SQL' stand for?", options: ["System Query Language", "Structured Query Language", "Standard Question Logic", "Sequential Query List"], answer: "Structured Query Language" },
+    { question: "What is the heaviest naturally occurring element on the periodic table by atomic weight?", options: ["Plutonium", "Uranium", "Lead", "Osmium"], answer: "Uranium" },
+    { question: "Which ancient civilization built the isolated city of Machu Picchu?", options: ["Maya", "Aztec", "Inca", "Olmec"], answer: "Inca" },
+    { question: "Which mathematical constant is approximately equal to 2.71828?", options: ["Pi 'π'", "Golden Ratio 'φ'", "Euler's Number 'e'", "Planck's Constant 'h'"], answer: "Euler's Number 'e'" },
+    { question: "Who was the first woman to win a Nobel Prize, and also the first person to win twice?", options: ["Rosalind Franklin", "Mother Teresa", "Ada Lovelace", "Marie Curie"], answer: "Marie Curie" },
+    { question: "In physics, what principle asserts it is impossible to simultaneously know the exact position and momentum of a particle?", options: ["Pauli Exclusion Principle", "Heisenberg Uncertainty Principle", "Schrodinger's Cat", "Bohr Model"], answer: "Heisenberg Uncertainty Principle" },
+    { question: "What is the longest muscle in the human body?", options: ["Gluteus Maximus", "Sartorius muscle", "Femur", "Biceps"], answer: "Sartorius muscle" },
+    { question: "Which treaty officially ended World War I between Germany and the Allied Powers in 1919?", options: ["Treaty of Paris", "Treaty of Versailles", "Treaty of Geneva", "Treaty of Tordesillas"], answer: "Treaty of Versailles" },
 
-    // Mahabharatham (10 Hard Questions)
-    { 
-        question: "Who narrated the entire epic of Mahabharata to King Janamejaya during the Sarpa Satra?", 
-        options: ["Rishi Shaunaka", "Rishi Vaishampayana", "Rishi Vyasa", "Suta Ugrashravas"], 
-        answer: "Rishi Vaishampayana" 
-    },
-    { 
-        question: "What was the specific name of the conch shell (Shankha) blown by Yudhishthira at the beginning of the Kurukshetra war?", 
-        options: ["Paundra", "Devadatta", "Anantavijaya", "Sughosha"], 
-        answer: "Anantavijaya" 
-    },
-    {
-        question: "Which warrior was famously killed by Arjuna on the 14th day of the Kurukshetra war, right as the sun set?",
-        options: ["Jayadratha", "Abhimanyu", "Susharma", "Bhagadatta"],
-        answer: "Jayadratha"
-    },
-    {
-        question: "What was the real name of Drupada, the king of Panchala?",
-        options: ["Yajnasena", "Satyajit", "Shikhandin", "Prishata"],
-        answer: "Yajnasena"
-    },
-    {
-        question: "Who was the father of Satyavati (wife of King Shantanu) before she was adopted by a fisherman?",
-        options: ["King Uparichara Vasu", "King Pratipa", "King Janamjay", "King Somadatta"],
-        answer: "King Uparichara Vasu"
-    },
-    {
-        question: "During their 13th year of exile (Agyatavasa) in the Matsya Kingdom, what fake name did Sahadeva assume?",
-        options: ["Kanka", "Vallabha", "Tantipala", "Granthika"],
-        answer: "Tantipala"
-    },
-    {
-        question: "Which of the following Pandavas was NOT born directly via a mantra given by Sage Durvasa to Kunti?",
-        options: ["Yudhishthira", "Bhima", "Arjuna", "Nakula"],
-        answer: "Nakula" // Nakula and Sahadeva were born to Madri using the mantra
-    },
-    {
-        question: "Who was the king of the Sindhu Kingdom and the husband of Dushala (the only Kaurava sister)?",
-        options: ["Susharma", "Salya", "Jayadratha", "Kritavarma"],
-        answer: "Jayadratha"
-    },
-    {
-        question: "Which powerful Astra did Ashwatthama release at the end of the war, forcing Arjuna to counter it with his own, threatening universal destruction?",
-        options: ["Pashupatastra", "Brahmashirsha Astra", "Vaishnavastra", "Narayanastra"],
-        answer: "Brahmashirsha Astra"
-    },
-    {
-        question: "Who successfully pinned down the elephant Supratika, allowing Bhima to kill its rider, King Bhagadatta, on the 12th day?",
-        options: ["Satyaki", "Dhrishtadyumna", "Arjuna", "Abhimanyu"],
-        answer: "Arjuna"
-    },
+    // Relations (10 Medium)
+    { question: "Pointing to a photograph of a boy Suresh said, 'He is the son of the only son of my mother.' How is Suresh related to that boy?", options: ["Brother", "Uncle", "Cousin", "Father"], answer: "Father" },
+    { question: "If A is the brother of B; B is the sister of C; and C is the father of D, how D is related to A?", options: ["Brother", "Sister", "Nephew", "Cannot be determined"], answer: "Cannot be determined" },
+    { question: "Pointing to a lady, a man said, 'The son of her only brother is the brother of my wife.' How is the lady related to the man?", options: ["Mother's sister", "Grandmother", "Sister of father-in-law", "Mother-in-law"], answer: "Sister of father-in-law" },
+    { question: "Introducing a boy, a girl said, 'He is the son of the daughter of the father of my uncle.' How is the boy related to the girl?", options: ["Brother", "Nephew", "Uncle", "Son-in-law"], answer: "Brother" },
+    { question: "Pointing to a photograph, a woman says, 'This man's son's sister is my mother-in-law.' How is the woman's husband related to the man in the photograph?", options: ["Grandson", "Son", "Nephew", "Son-in-law"], answer: "Grandson" },
+    { question: "A and B are brothers. C and D are sisters. A's son is D's brother. How is B related to C?", options: ["Father", "Brother", "Grandfather", "Uncle"], answer: "Uncle" },
+    { question: "Pointing towards a person, a man said to a woman, 'His mother is the only daughter of your father.' How is the woman related to that person?", options: ["Aunt", "Sister", "Mother", "Wife"], answer: "Mother" },
+    { question: "Q's mother is sister of P and daughter of M. S is daughter of P and sister of T. How is M related to T?", options: ["Grandmother directly", "Grandfather clearly", "Grandmother or Grandfather", "None of these"], answer: "Grandmother or Grandfather" },
+    { question: "Pointing to a gentleman, Deepak said, 'His only brother is the father of my daughter's father.' How is the gentleman related to Deepak?", options: ["Grandfather", "Father", "Brother-in-law", "Uncle"], answer: "Uncle" },
+    { question: "Pointing to a woman, Abhijit said, 'Her granddaughter is the only daughter of my brother.' How is the woman related to Abhijit?", options: ["Sister", "Grandmother", "Mother-in-law", "Mother"], answer: "Mother" },
 
-    // GK (10 Questions)
-    { 
-        question: "What is the capital of Japan?", 
-        options: ["Seoul", "Beijing", "Tokyo", "Bangkok"], 
-        answer: "Tokyo" 
-    },
-    { 
-        question: "Which planet is known as the Red Planet?", 
-        options: ["Venus", "Mars", "Jupiter", "Saturn"], 
-        answer: "Mars" 
-    },
-    {
-        question: "Who is known as the 'Father of the Indian Constitution'?",
-        options: ["Mahatma Gandhi", "Jawaharlal Nehru", "Dr. B.R. Ambedkar", "Sardar Patel"],
-        answer: "Dr. B.R. Ambedkar"
-    },
-    {
-        question: "Which is the longest river in the world?",
-        options: ["Amazon", "Yangtze", "Mississippi", "Nile"],
-        answer: "Nile"
-    },
-    {
-        question: "What is the chemical symbol for Gold?",
-        options: ["Ag", "Au", "Go", "Gd"],
-        answer: "Au"
-    },
-    {
-        question: "Who discovered Penicillin?",
-        options: ["Marie Curie", "Louis Pasteur", "Alexander Fleming", "Isaac Newton"],
-        answer: "Alexander Fleming"
-    },
-    {
-        question: "Which is the largest ocean on Earth?",
-        options: ["Atlantic Ocean", "Indian Ocean", "Arctic Ocean", "Pacific Ocean"],
-        answer: "Pacific Ocean"
-    },
-    {
-        question: "What is the hardest naturally occurring substance on Earth?",
-        options: ["Gold", "Iron", "Diamond", "Platinum"],
-        answer: "Diamond"
-    },
-    {
-        question: "In which year did World War II end?",
-        options: ["1940", "1943", "1945", "1948"],
-        answer: "1945"
-    },
-    {
-        question: "What is the national flower of India?",
-        options: ["Rose", "Sunflower", "Marigold", "Lotus"],
-        answer: "Lotus"
-    }
+    // Countries & Capitals (10 Medium to Hard)
+    { question: "What is the capital of Australia?", options: ["Sydney", "Melbourne", "Canberra", "Brisbane"], answer: "Canberra" },
+    { question: "What is the capital of Canada?", options: ["Toronto", "Vancouver", "Montreal", "Ottawa"], answer: "Ottawa" },
+    { question: "Which city serves as the capital of New Zealand?", options: ["Auckland", "Wellington", "Christchurch", "Hamilton"], answer: "Wellington" },
+    { question: "What is the capital city of Turkey?", options: ["Istanbul", "Ankara", "Izmir", "Antalya"], answer: "Ankara" },
+    { question: "Which of these is the capital of Brazil?", options: ["Rio de Janeiro", "São Paulo", "Brasília", "Salvador"], answer: "Brasília" },
+    { question: "What is the capital of the African nation of Kenya?", options: ["Mombasa", "Addis Ababa", "Nairobi", "Kampala"], answer: "Nairobi" },
+    { question: "Which city is the capital of Argentina?", options: ["Santiago", "Lima", "Buenos Aires", "Bogotá"], answer: "Buenos Aires" },
+    { question: "What is the capital of South Korea?", options: ["Pyongyang", "Seoul", "Busan", "Incheon"], answer: "Seoul" },
+    { question: "Which European city is the capital of Switzerland?", options: ["Zurich", "Geneva", "Bern", "Basel"], answer: "Bern" },
+    { question: "What is the capital of Vietnam?", options: ["Ho Chi Minh City", "Hanoi", "Da Nang", "Nha Trang"], answer: "Hanoi" },
+
+    // Cricket in Recent Years (10 Medium)
+    { question: "Which country won the ICC Men's T20 World Cup in 2022?", options: ["Pakistan", "India", "England", "Australia"], answer: "England" },
+    { question: "Who was the most expensive player bought in the IPL 2024 auction?", options: ["Pat Cummins", "Mitchell Starc", "Sam Curran", "Cameron Green"], answer: "Mitchell Starc" },
+    { question: "Which player scored the most runs in the ICC Men's Cricket World Cup 2023?", options: ["Quinton de Kock", "Rohit Sharma", "Virat Kohli", "Daryl Mitchell"], answer: "Virat Kohli" },
+    { question: "Which team won the inaugural ICC World Test Championship (WTC) in 2021?", options: ["India", "Australia", "England", "New Zealand"], answer: "New Zealand" },
+    { question: "Who was the captain of the Indian women's cricket team that won the gold medal at the 2022 Asian Games?", options: ["Smriti Mandhana", "Mithali Raj", "Harmanpreet Kaur", "Shafali Verma"], answer: "Harmanpreet Kaur" },
+    { question: "In 2023, which bowler became the fastest to reach 50 wickets in ODI World Cup history?", options: ["Mitchell Starc", "Mohammed Shami", "Trent Boult", "Jasprit Bumrah"], answer: "Mohammed Shami" },
+    { question: "Who won the ICC Men's ODI Cricketer of the Year award for 2023?", options: ["Shubman Gill", "Virat Kohli", "Travis Head", "Babar Azam"], answer: "Virat Kohli" },
+    { question: "Which country hosted the ICC Men's Cricket World Cup in 2023?", options: ["Australia", "England", "South Africa", "India"], answer: "India" },
+    { question: "Which franchise won the 2023 season of the Indian Premier League (IPL)?", options: ["Gujarat Titans", "Mumbai Indians", "Chennai Super Kings", "Royal Challengers Bangalore"], answer: "Chennai Super Kings" },
+    { question: "In 2022, who broke the record for the fastest double century in men's ODIs?", options: ["Chris Gayle", "Ishan Kishan", "Glenn Maxwell", "Shubman Gill"], answer: "Ishan Kishan" }
 ];
 
 let gameState = {
@@ -338,7 +200,7 @@ io.on('connection', (socket) => {
             player.score += 10;
         }
 
-        socket.emit('answerResult', { isCorrect: isCorrect, correctAnswer: q.answer, score: player.score });
+        socket.emit('answerAck');
         
         // Notify host
         if (gameState.hostId) {
@@ -355,6 +217,26 @@ io.on('connection', (socket) => {
             if (allAnswered) {
                 io.to(gameState.hostId).emit('allAnswered');
             }
+        }
+    });
+
+    // Host reveals answer
+    socket.on('revealAnswer', () => {
+        if (socket.id === gameState.hostId) {
+            const q = questions[gameState.currentQuestionIndex];
+            
+            // Send answerResult to all students individually
+            for(let socketId in gameState.players) {
+                let p = gameState.players[socketId];
+                io.to(socketId).emit('answerResult', {
+                    isCorrect: p.isCorrectThisRound,
+                    correctAnswer: q.answer,
+                    score: p.score
+                });
+            }
+            
+            // Update host screen
+            io.to(gameState.hostId).emit('answerRevealed', q.answer);
         }
     });
 

@@ -55,7 +55,10 @@
                 <h2 id="hostQuestionText">Question goes here...</h2>
                 <p>Players Answered: <span id="hostAnsweredCount">0</span> / <span id="hostTotalCount">0</span></p>
             </header>
-            <button id="hostNextBtn" class="action-btn" style="margin-top: 2rem;" disabled>Next Question</button>
+            <div style="display: flex; gap: 1rem; margin-top: 2rem; justify-content: center;">
+                <button id="hostRevealBtn" class="action-btn" disabled>Reveal Answer</button>
+                <button id="hostNextBtn" class="action-btn" disabled>Next Question</button>
+            </div>
             <div id="hostLiveList" class="players-list" style="margin-top: 2rem;">
                  <!-- Realtime player status populates here -->
             </div>
